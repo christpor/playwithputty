@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+.clone-use
+.vercel
+.scratchpad
+.env
+.env.*
+*.local
+.DS_Store
+*.log

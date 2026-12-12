@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --putty-cream: #faf9f7;
+  --putty-ink: #1f1f1f;
+  --putty-panel: #ececec;
+  --putty-surface: #f1f0ee;
+  --putty-green: #008a3e;
+  --font-putty: "Google Sans", "Product Sans", system-ui, sans-serif;
+  --font-putty-flex: "Google Sans Flex", "Google Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-putty);
+  background-color: var(--putty-cream);
+  color: var(--putty-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #dcfce7;
+  color: inherit;
+}
+
+.putty-dot-grid {
+  background-image: radial-gradient(#000 1.5px, transparent 1.5px);
+  background-size: 64px 64px;
+  opacity: 0.14;
+}
+
+@keyframes sine-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ambient-blob {
+  0%,
+  100% {
+    border-radius: 40% 60% 55% 45% / 55% 45% 60% 40%;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    border-radius: 60% 40% 45% 55% / 45% 55% 40% 60%;
+    transform: scale(1.06) rotate(8deg);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(120%);
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.8) translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes rotate-dash {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-sine-float {
+  animation: sine-float 4s ease-in-out infinite;
+}
+.animate-ambient-blob {
+  animation: ambient-blob 12s ease-in-out infinite;
+}
+.animate-pop-in {
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
