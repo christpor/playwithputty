@@ -2,15 +2,19 @@
 Goal: A faithful Vite/React/Tailwind-v4 clone of labs.google/playwithputty (design, system font, CSS animations, light palette, interactions) deployed at https://playwithputty-clone-por.vercel.app
 States: [ ] todo · [~] doing · [x] done · [?] research · [!] blocked
 
-- [ ] T0: Evidence bundle (JS/CSS/favicon/logo) into .clone-use/evidence | file: `.clone-use/evidence/` | verify: `test -s .clone-use/evidence/index.js`
-- [ ] T1: Sample recording frames at scene cuts + grid | file: `.clone-use/frames/` | verify: `test -s .clone-use/frames/f21.jpg`
-- [ ] T2: Scaffold Vite+React+TS+Tailwind4, tokens, fonts | file: `src/styles/tokens.css` | verify: `bun run build`
-- [ ] T3: Navbar + Footer shell | file: `src/components/common/Navbar.tsx` | verify: `bunx tsc --noEmit`
-- [ ] T4: Hero with Putty CSS animation | file: `src/features/hero/Hero.tsx` | verify: `bunx tsc --noEmit`
-- [ ] T5: Body sections from recording | file: `src/features/sections/` | verify: `bunx tsc --noEmit`
-- [ ] T6: Waitlist form (Zod) + modal + Lenis | file: `src/components/ui/WaitlistDialog.tsx` | verify: `bunx vitest run`
-- [ ] T7: Responsive 375/768/1440 + mobile drawer | file: `src/components/common/MobileNav.tsx` | verify: `bun run build`
-- [ ] T8: Tests + JSDoc + file-length gate | file: `src/**/__tests__/` | verify: `bunx vitest run`
-- [ ] T9: Git init + gh repo create + push | file: `.gitignore` | verify: `git -C . rev-parse HEAD`
-- [ ] T10: Vercel preview deploy + health check | file: `.vercel/project.json` | verify: `test -s .vercel/project.json`
-- [ ] T11: Vercel prod deploy to playwithputty-clone-por.vercel.app | file: `vercel.json` | verify: `curl -sfI https://playwithputty-clone-por.vercel.app`
+- [x] T0: Evidence bundle (JS/CSS/favicon/logo) into .clone-use/evidence | verify: index.js downloaded (228KB)
+- [x] T1: Sample recording frames | verify: 20 frames in .clone-use/frames
+- [x] T2: Scaffold Vite+React+TS+Tailwind4, tokens, fonts | verify: `bun run build` (exit 0)
+- [x] T3: Navbar + Footer shell | verify: tsc + Navbar test (2 pass)
+- [x] T4: Hero with interactive letters + floating personas | verify: Hero test (2 pass)
+- [x] T5: Body sections (about/film/purple panel + features) | verify: build exit 0
+- [x] T6: Zod-validated external links + Lenis smooth scroll | verify: links test (3 pass)
+- [x] T7: Responsive layout + mobile breakpoints | verify: build + tailwind classes
+- [x] T8: Tests + JSDoc + strict TS | verify: `bunx vitest run` (7 pass), tsc clean
+- [x] T9: Git init + gh repo create + push | verify: https://github.com/christpor/playwithputty
+- [x] T10: Vercel deploy + health check | verify: HTTP 200, correct title, assets 200
+- [x] T11: Live at playwithputty-clone-por.vercel.app | verify: `curl` 200
+
+## Unverified (honest gaps)
+- Pixel/visual parity: model cannot view images; layout comes from decompiled source, not eyeballing frames.
+- Unseen interaction states (hover/modal/mobile drawer) — no live-browser capture was run.
