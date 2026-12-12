@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 
 export interface PersonaIconProps {
-  /** Pixel size of the avatar. */
+  /** Pixel size of the cursor glyph. */
   size?: number;
-  /** Fill colour of the silhouette. */
+  /** Fill colour of the pointer. */
   fill?: string;
   /** Outline colour. */
   stroke?: string;
@@ -14,10 +14,11 @@ export interface PersonaIconProps {
 }
 
 /**
- * Minimal collaborator silhouette used for the live cursor personas.
- * Recreated as inline SVG to match the source's filled, white-stroked avatar.
- * @param props - Avatar rendering options.
- * @returns The persona SVG.
+ * Collaborator cursor glyph, matching the source's lucide `mouse-pointer-2`
+ * icon (size 38, black fill, white stroke) rather than a human avatar.
+ * Inlined so geometry cannot drift with a lucide version bump.
+ * @param props - Cursor rendering options.
+ * @returns The persona pointer SVG.
  */
 export function PersonaIcon({
   size = 32,
@@ -30,18 +31,17 @@ export function PersonaIcon({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 24 24"
       className={className}
+      fill={fill}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
     >
-      <path
-        d="M16 4c3.2 0 5.6 2.7 5.6 6.4 0 2.5-1 4.6-2.6 5.7 2.9 1.2 5 3.6 5.6 7 .2 1.4-.9 2.6-2.3 2.6H9.7c-1.4 0-2.5-1.2-2.3-2.6.6-3.4 2.7-5.8 5.6-7C11.4 15 10.4 12.9 10.4 10.4 10.4 6.7 12.8 4 16 4Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-        strokeLinejoin="round"
-      />
+      <path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" />
     </svg>
   );
 }
